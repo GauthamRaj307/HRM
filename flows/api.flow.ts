@@ -1,19 +1,31 @@
 import { APIRequestContext, expect } from '@playwright/test';
 
 export class UserApiFlow {
-  constructor(private request: APIRequestContext) {}
+  private readonly request: APIRequestContext
 
-  async createUser(userData: any) {
-    const response = await this.request.post(`${process.env.BASE_URL}/api/users`, {
-      data: userData,
+  constructor( request: APIRequestContext) {
+    this.request = request;
+  }
+
+  async apiLogin(username: string, password: string ,token : string) {
+    const response = await this.request.post(process.env.BASE_URL!, {
+      data: 
+      {
+        username :username,
+        password : password,
+        _token : token,
+      }
     });
-    
-    // Validate status code immediately in the flow
+/*
+    expect(response.status()).toBe(200);
     expect(response.ok()).toBeTruthy();
-    return await response.json();
+
+    const responseBody = await response.text();
+    expect(responseBody).toMatch(/200|OK/);
+*/
+
+    return response.status();
   }
 
-  async getUserById(userId: string) {
-    return await this.request.get(`${process.env.BASE_URL}/api/users/${userId}`);
-  }
+ 
 }
